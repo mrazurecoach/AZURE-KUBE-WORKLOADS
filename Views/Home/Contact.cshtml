@@ -1,0 +1,11 @@
+@model ContactMessage
+@{ ViewData["Title"] = "Contact Us"; }
+<section class="form-section narrow"><p class="eyebrow">WE’RE HERE TO HELP</p><h1>Contact our team</h1>
+@if (ViewBag.Sent == true) { <p class="notice">Your message has been submitted successfully.</p> }
+<form asp-action="Contact" method="post" class="form-grid one-col">
+<label>Your name<input asp-for="Name" placeholder="Your name"/><span asp-validation-for="Name"></span></label>
+<label>Email address<input asp-for="Email" type="email" placeholder="you@example.com"/><span asp-validation-for="Email"></span></label>
+<label>Subject<input asp-for="Subject" placeholder="How can we help?"/><span asp-validation-for="Subject"></span></label>
+<label>Message<textarea asp-for="Message" rows="5" placeholder="Write your message..."></textarea><span asp-validation-for="Message"></span></label>
+<div><button class="btn" type="submit">Send Message</button></div>
+</form></section>

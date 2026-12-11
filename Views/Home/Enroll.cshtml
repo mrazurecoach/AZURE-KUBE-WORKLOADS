@@ -1,0 +1,14 @@
+@model Enrollment
+@{ ViewData["Title"] = "Student Enrollment"; var courses = ViewBag.Courses as List<Course> ?? new(); }
+<section class="form-section"><p class="eyebrow">START YOUR LEARNING JOURNEY</p><h1>Student Enrollment</h1><p>Complete the details below and our team will contact you.</p>
+<form asp-action="Enroll" method="post" class="form-grid">
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label>Full name<input asp-for="FullName" placeholder="Enter your full name"/><span asp-validation-for="FullName"></span></label>
+    <label>Email address<input asp-for="Email" type="email" placeholder="you@example.com"/><span asp-validation-for="Email"></span></label>
+    <label>Mobile number<input asp-for="Phone" placeholder="+91 XXXXX XXXXX"/><span asp-validation-for="Phone"></span></label>
+    <label>City<input asp-for="City" placeholder="Your city"/></label>
+    <label>Highest qualification<select asp-for="Qualification"><option value="">Select qualification</option><option>10th</option><option>12th</option><option>Diploma</option><option>Graduate</option><option>Postgraduate</option><option>Other</option></select><span asp-validation-for="Qualification"></span></label>
+    <label>Course interested in<select asp-for="CourseInterested"><option value="">Select a course</option>@foreach(var c in courses){<option value="@c.Title">@c.Title</option>}</select><span asp-validation-for="CourseInterested"></span></label>
+    <label>Preferred training mode<select asp-for="TrainingMode"><option>Online</option><option>Classroom</option><option>Hybrid</option></select></label>
+    <div class="full"><button class="btn" type="submit">Submit Enrollment</button></div>
+</form></section>

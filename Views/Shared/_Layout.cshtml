@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Raju Cloud Training Institute</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <a class="brand" asp-controller="Home" asp-action="Index">RAJU <span>TRAINING INSTITUTE</span></a>
+    <nav>
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <a href="/#courses">Courses</a>
+        <a asp-controller="Home" asp-action="Enroll">Enroll Now</a>
+        <a asp-controller="Home" asp-action="Contact">Contact</a>
+    </nav>
+</header>
+<main>@RenderBody()</main>
+<footer>© @DateTime.Now.Year Raju Cloud Training Institute · Learn today, lead tomorrow.</footer>
+</body>
+</html>

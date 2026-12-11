@@ -1,0 +1,22 @@
+@{ ViewData["Title"] = "Home"; var courses = ViewBag.Courses as List<Course> ?? new(); }
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">BUILD YOUR CAREER WITH CONFIDENCE</p>
+        <h1>Practical training.<br/><span>Real-world skills.</span></h1>
+        <p>Learn Cloud, DevOps and Software Development from industry-focused trainers. Build projects and get ready for your next opportunity.</p>
+        <a class="btn" asp-action="Enroll">Join a Course</a>
+    </div>
+    <div class="hero-card"><div class="big">Learn</div><div class="big accent">Build</div><div class="big">Deploy</div><p>From fundamentals to production-ready skills.</p></div>
+</section>
+<section class="stats">
+    <div><strong>Hands-on</strong><span>Practical labs</span></div><div><strong>Project-based</strong><span>Real scenarios</span></div><div><strong>Career-focused</strong><span>Interview preparation</span></div>
+</section>
+<section id="courses" class="section">
+    <p class="eyebrow">OUR PROGRAMS</p><h2>Popular Courses</h2>
+    <div class="cards">
+    @foreach (var course in courses) {
+        <article class="course-card"><span class="tag">@course.Category</span><h3>@course.Title</h3><p>@course.Description</p><div class="course-meta"><span>@course.Duration</span><strong>₹@course.Fee.ToString("N0")</strong></div><a asp-action="Enroll" class="text-link">Enquire / Enroll →</a></article>
+    }
+    </div>
+</section>
+<section class="cta"><div><h2>Ready to upgrade your skills?</h2><p>Tell us your career goal. We’ll help you choose the right learning path.</p></div><a class="btn light" asp-action="Contact">Talk to our team</a></section>
